@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090a12"><title>Subsurf — Ranked</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span> subsurf<span class="brand-dot">.</span></a>
+    <nav><button class="nav-link active" data-page="home">Accueil</button><button class="nav-link" data-page="leaderboard">Classement</button><button class="nav-link" data-page="profile">Profil</button></nav>
+    <div id="accountArea"><button class="btn btn-small" id="openAuth">Connexion</button></div>
+  </header>
+  <main>
+    <section id="homePage" class="page">
+      <div class="hero">
+        <div class="eyebrow"><span class="live-dot"></span> COMPÉTITION • SAISON 01</div>
+        <h1>RUN. <span>RANK.</span><br>REPEAT.</h1>
+        <p class="hero-copy">Le terrain de jeu des meilleurs runners.<br>Affronte des joueurs et grimpe dans le classement.</p>
+        <div class="hero-actions"><button class="btn btn-primary" id="playBtn">Trouver un match <span>↗</span></button><button class="btn btn-ghost" data-go="leaderboard">Voir le classement</button></div>
+        <div class="hero-foot"><span>01 — QUEUE</span><span>02 — DUEL</span><span>03 — ELO</span></div>
+      </div>
+      <section class="stats-grid">
+        <article class="stat-card"><span class="stat-label">TON RANG</span><strong id="homeRank">—</strong><small>Continue de jouer pour progresser</small></article>
+        <article class="stat-card"><span class="stat-label">TON ELO</span><strong id="homeElo">—</strong><small>Indice de performance</small></article>
+        <article class="stat-card"><span class="stat-label">VICTOIRES</span><strong id="homeWins">—</strong><small id="homeRecord">Connecte-toi pour voir tes stats</small></article>
+      </section>
+      <section class="how"><div><div class="eyebrow">LE FORMAT</div><h2>Un duel.<br>Deux runners.</h2></div><div class="how-list"><div><b>01</b><span><strong>Rejoins la file</strong><small>On cherche un adversaire proche de ton niveau.</small></span></div><div><b>02</b><span><strong>Lance ton run</strong><small>Joue le même défi dans Subway Surfers, sans bonus de pièces.</small></span></div><div><b>03</b><span><strong>Confirme le résultat</strong><small>Les deux joueurs valident le résultat pour mettre à jour l'Elo.</small></span></div></div></section>
+    </section>
+    <section id="leaderboardPage" class="page hidden">
+      <div class="page-heading"><div class="eyebrow">SAISON 01</div><h1>LE <span>CLASSEMENT</span></h1><p>Les runners qui dominent la piste.</p></div>
+      <div class="panel"><div class="table-head"><span>#</span><span>JOUEUR</span><span>RANG</span><span>ELO</span><span>W / L</span></div><div id="leaderRows"><div class="empty">Connecte-toi pour consulter le classement.</div></div></div>
+    </section>
+    <section id="profilePage" class="page hidden">
+      <div class="page-heading"><div class="eyebrow">ESPACE JOUEUR</div><h1>TON <span>PROFIL</span></h1><p>Ton évolution, match après match.</p></div>
+      <div id="profileContent" class="panel"><div class="empty">Connecte-toi pour afficher ton profil.</div></div>
+    </section>
+  </main>
+  <footer><span>SUBSURF<span class="brand-dot">.</span></span><span>UNOFFICIAL COMMUNITY PROJECT</span></footer>
+
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal"><button class="close" id="closeAuth">×</button><div class="eyebrow">BIENVENUE SUR SUBSURF</div><h2 id="authTitle">Connexion</h2>
+      <div class="tabs"><button class="tab active" data-auth="login">Connexion</button><button class="tab" data-auth="register">Créer un compte</button></div>
+      <form id="authForm"><label>Pseudo<input name="username" minlength="3" maxlength="16" required autocomplete="username" placeholder="TonPseudo"></label><label>Mot de passe<input name="password" type="password" minlength="8" required autocomplete="current-password" placeholder="8 caractères minimum"></label><button class="btn btn-primary full">Continuer <span>↗</span></button></form><p class="form-error" id="authError"></p><small class="fineprint">Choisis un pseudo. Ne partage jamais ton mot de passe.</small>
+    </div>
+  </div>
+  <div class="modal-backdrop hidden" id="matchModal">
+    <div class="modal match-modal"><button class="close" id="closeMatch">×</button><div class="eyebrow">MATCHMAKING CLASSÉ</div><div id="matchContent"></div></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body></html>
