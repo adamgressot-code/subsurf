@@ -1,8 +1,6 @@
 {
-  "name": "subsurf-ranked",
+  "name": "subsurf-practice-3d",
   "version": "1.0.0",
   "private": true,
-  "description": "Subsurf — prototype de plateforme compétitive inspirée des duels de runners",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
+  "scripts": { "start": "node server.js" }
 }

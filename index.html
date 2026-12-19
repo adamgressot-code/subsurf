@@ -1,53 +1,55 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090a12"><title>Subsurf — Ranked</title>
-  <link rel="stylesheet" href="/style.css">
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subsurf 3D Practice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080812;color:#f5f2ff;font-family:Arial,sans-serif;overflow:hidden}
+#hud{position:fixed;z-index:2;top:18px;left:0;right:0;display:flex;justify-content:center;gap:28px;pointer-events:none;font-weight:700;text-shadow:0 2px 8px #000}
+#title{position:fixed;z-index:2;top:65px;width:100%;text-align:center;color:#c4aaff;letter-spacing:4px;font-size:clamp(20px,4vw,36px);pointer-events:none}
+#panel{position:fixed;z-index:3;inset:0;display:grid;place-items:center;background:#05050bbb;text-align:center}
+.card{background:#15132a;border:1px solid #7955ff;border-radius:18px;padding:28px;max-width:440px;margin:20px;box-shadow:0 0 45px #7955ff44}
+button{border:0;border-radius:10px;padding:13px 24px;background:#805bff;color:white;font-weight:bold;font-size:16px;cursor:pointer}
+small{color:#c6c0dc;line-height:1.6}canvas{display:block}
+</style></head>
 <body>
-  <div class="glow glow-a"></div><div class="glow glow-b"></div>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">S</span> subsurf<span class="brand-dot">.</span></a>
-    <nav><button class="nav-link active" data-page="home">Accueil</button><button class="nav-link" data-page="leaderboard">Classement</button><button class="nav-link" data-page="profile">Profil</button></nav>
-    <div id="accountArea"><button class="btn btn-small" id="openAuth">Connexion</button></div>
-  </header>
-  <main>
-    <section id="homePage" class="page">
-      <div class="hero">
-        <div class="eyebrow"><span class="live-dot"></span> COMPÉTITION • SAISON 01</div>
-        <h1>RUN. <span>RANK.</span><br>REPEAT.</h1>
-        <p class="hero-copy">Le terrain de jeu des meilleurs runners.<br>Affronte des joueurs et grimpe dans le classement.</p>
-        <div class="hero-actions"><button class="btn btn-primary" id="playBtn">Trouver un match <span>↗</span></button><button class="btn btn-ghost" data-go="leaderboard">Voir le classement</button></div>
-        <div class="hero-foot"><span>01 — QUEUE</span><span>02 — DUEL</span><span>03 — ELO</span></div>
-      </div>
-      <section class="stats-grid">
-        <article class="stat-card"><span class="stat-label">TON RANG</span><strong id="homeRank">—</strong><small>Continue de jouer pour progresser</small></article>
-        <article class="stat-card"><span class="stat-label">TON ELO</span><strong id="homeElo">—</strong><small>Indice de performance</small></article>
-        <article class="stat-card"><span class="stat-label">VICTOIRES</span><strong id="homeWins">—</strong><small id="homeRecord">Connecte-toi pour voir tes stats</small></article>
-      </section>
-      <section class="how"><div><div class="eyebrow">LE FORMAT</div><h2>Un duel.<br>Deux runners.</h2></div><div class="how-list"><div><b>01</b><span><strong>Rejoins la file</strong><small>On cherche un adversaire proche de ton niveau.</small></span></div><div><b>02</b><span><strong>Lance ton run</strong><small>Joue le même défi dans Subway Surfers, sans bonus de pièces.</small></span></div><div><b>03</b><span><strong>Confirme le résultat</strong><small>Les deux joueurs valident le résultat pour mettre à jour l'Elo.</small></span></div></div></section>
-    </section>
-    <section id="leaderboardPage" class="page hidden">
-      <div class="page-heading"><div class="eyebrow">SAISON 01</div><h1>LE <span>CLASSEMENT</span></h1><p>Les runners qui dominent la piste.</p></div>
-      <div class="panel"><div class="table-head"><span>#</span><span>JOUEUR</span><span>RANG</span><span>ELO</span><span>W / L</span></div><div id="leaderRows"><div class="empty">Connecte-toi pour consulter le classement.</div></div></div>
-    </section>
-    <section id="profilePage" class="page hidden">
-      <div class="page-heading"><div class="eyebrow">ESPACE JOUEUR</div><h1>TON <span>PROFIL</span></h1><p>Ton évolution, match après match.</p></div>
-      <div id="profileContent" class="panel"><div class="empty">Connecte-toi pour afficher ton profil.</div></div>
-    </section>
-  </main>
-  <footer><span>SUBSURF<span class="brand-dot">.</span></span><span>UNOFFICIAL COMMUNITY PROJECT</span></footer>
-
-  <div class="modal-backdrop hidden" id="authModal">
-    <div class="modal"><button class="close" id="closeAuth">×</button><div class="eyebrow">BIENVENUE SUR SUBSURF</div><h2 id="authTitle">Connexion</h2>
-      <div class="tabs"><button class="tab active" data-auth="login">Connexion</button><button class="tab" data-auth="register">Créer un compte</button></div>
-      <form id="authForm"><label>Pseudo<input name="username" minlength="3" maxlength="16" required autocomplete="username" placeholder="TonPseudo"></label><label>Mot de passe<input name="password" type="password" minlength="8" required autocomplete="current-password" placeholder="8 caractères minimum"></label><button class="btn btn-primary full">Continuer <span>↗</span></button></form><p class="form-error" id="authError"></p><small class="fineprint">Choisis un pseudo. Ne partage jamais ton mot de passe.</small>
-    </div>
-  </div>
-  <div class="modal-backdrop hidden" id="matchModal">
-    <div class="modal match-modal"><button class="close" id="closeMatch">×</button><div class="eyebrow">MATCHMAKING CLASSÉ</div><div id="matchContent"></div></div>
-  </div>
-  <div class="toast" id="toast"></div>
-  <script src="/app.js"></script>
-</body></html>
+<div id="hud"><span>SCORE <b id="score">0</b></span><span>RECORD <b id="best">0</b></span></div>
+<div id="title">SUBSURF 3D</div>
+<div id="panel"><div class="card"><h1 id="heading">SUBSURF PRACTICE 3D</h1><p id="message">Évite les obstacles et récupère les pièces.</p><p><small ← → ou A / D : changer de voie<br>Espace : sauter · Mobile : glisser</small></p><button id="play">JOUER</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x09091a);scene.fog=new THREE.Fog(0x09091a,18,85);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,120);camera.position.set(0,6,11);camera.lookAt(0,1,-7);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xb9a7ff,0x171326,2));const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(-5,12,8);scene.add(light);
+const mat=(color,em=0)=>new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:em,metalness:.2,roughness:.45});
+const road=new THREE.Mesh(new THREE.PlaneGeometry(10,100),mat(0x19172c));road.rotation.x=-Math.PI/2;road.position.z=-35;scene.add(road);
+for(let x of [-5,5]){let rail=new THREE.Mesh(new THREE.BoxGeometry(.15,.5,100),mat(0x704cff,1));rail.position.set(x,.25,-35);scene.add(rail)}
+for(let x of [-1.67,1.67]){let line=new THREE.Mesh(new THREE.BoxGeometry(.045,.02,100),mat(0x51417d));line.position.set(x,.02,-35);scene.add(line)}
+const player=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(.8,1.2,.65),mat(0x9b79ff,.6));body.position.y=.9;player.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.38,20,16),mat(0xf0c7a6));head.position.y=1.75;player.add(head);
+const shoeMat=mat(0x43e6cf,.5);for(let x of [-.25,.25]){let shoe=new THREE.Mesh(new THREE.BoxGeometry(.28,.2,.5),shoeMat);shoe.position.set(x,.12,.08);player.add(shoe)}
+scene.add(player);player.position.z=3;
+let lane=1,score=0,best=+(localStorage.subsurf3dBest||0),active=false,ended=false,jump=0,objects=[],clock=0,velocity=0;
+document.getElementById('best').textContent=best;
+function spawn(){let l=Math.floor(Math.random()*3),coin=Math.random()<.42;let mesh;
+if(coin){mesh=new THREE.Mesh(new THREE.TorusGeometry(.35,.09,10,22),mat(0xffd84a,1));mesh.rotation.y=Math.PI/2;mesh.position.y=1.1}
+else{mesh=new THREE.Mesh(new THREE.BoxGeometry(1.05,1.25,1),mat(0xff477d,.4));mesh.position.y=.65}
+mesh.position.x=(l-1)*2.5;mesh.position.z=-42;scene.add(mesh);objects.push({mesh,l,coin,passed:false})}
+function start(){objects.forEach(o=>scene.remove(o.mesh));objects=[];lane=1;score=0;jump=0;clock=0;velocity=0;active=true;ended=false;player.position.x=0;document.getElementById('score').textContent='0';document.getElementById('panel').style.display='none'}
+function finish(){active=false;ended=true;best=Math.max(best,Math.floor(score));localStorage.subsurf3dBest=best;document.getElementById('best').textContent=best;document.getElementById('heading').textContent='PARTIE TERMINÉE';document.getElementById('message').textContent='Score : '+Math.floor(score);document.getElementById('play').textContent='REJOUER';document.getElementById('panel').style.display='grid'}
+function move(d){if(active)lane=Math.max(0,Math.min(2,lane+d))}
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')move(-1);if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')move(1);if(e.code==='Space'&&active&&jump===0)jump=1});
+let touch=0;addEventListener('touchstart',e=>touch=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-touch;if(Math.abs(dx)>25)move(dx>0?1:-1);else if(active&&jump===0)jump=1},{passive:true});
+document.getElementById('play').onclick=start;
+const clock3=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clock3.getDelta(),.04);
+if(active){clock+=dt;score+=dt*8;document.getElementById('score').textContent=Math.floor(score);if(clock>.85){clock=0;spawn()}
+player.position.x+=(lane-1)*2.5-player.position.x; if(jump){velocity+=-18*dt;player.position.y+=velocity*dt;if(player.position.y<=0){player.position.y=0;jump=0;velocity=0}}
+for(let i=objects.length-1;i>=0;i--){let o=objects[i];o.mesh.position.z+=dt*(17+Math.min(score/20,12));if(o.coin)o.mesh.rotation.z+=dt*3;
+if(!o.passed&&o.mesh.position.z>2.2&&o.mesh.position.z<4.2&&o.l===lane){if(o.coin){score+=25;o.passed=true;scene.remove(o.mesh);objects.splice(i,1);continue}else if(player.position.y<.55){finish();break}else{o.passed=true}}
+if(o.mesh.position.z>8){scene.remove(o.mesh);objects.splice(i,1)}}
+}
+renderer.render(scene,camera)}
+animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>
