@@ -5,7 +5,7 @@ const crypto = require("node:crypto");
 
 const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
-const PUBLIC = path.join(ROOT, "public");
+const PUBLIC = ROOT;
 const DATA_DIR = path.join(ROOT, "data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 fs.mkdirSync(DATA_DIR, { recursive: true });
